@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>FFH4X PANZXITERS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<style>
+:root{
+  --bg:#0b0b0f;
+  --card:#120c16;
+  --neon:#b026ff; /* roxo neon */
+  --neon2:#ff2a6d; /* vermelho neon */
+  --muted:#9aa0a6;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh;
+  background:radial-gradient(1200px 600px at 10% 10%, #16081f, #06040a);
+  color:#fff; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  display:grid; place-items:center;
+}
+.card{
+  width:min(380px, 95vw);
+  background:linear-gradient(180deg, #160c1e, #0d0812);
+  border-radius:18px; overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.header{
+  padding:16px 18px; display:flex; align-items:center; justify-content:space-between;
+  background:linear-gradient(90deg, rgba(176,38,255,.25), rgba(255,42,109,.25));
+}
+.title{font-weight:900; letter-spacing:.6px}
+.badge{font-size:12px; color:#000; background:linear-gradient(135deg, var(--neon), var(--neon2)); padding:4px 10px; border-radius:999px}
+.content{padding:14px}
+.section{background:#140b1a; border-radius:14px; padding:12px; margin-bottom:10px}
+.section h3{margin:0 0 8px; font-size:13px; color:var(--muted)}
+.input{
+  width:100%; padding:12px; border-radius:12px; border:0; outline:0;
+  background:#1a0f22; color:#fff; margin-bottom:8px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);
+}
+.btn{
+  width:100%; padding:12px; border-radius:12px; border:0; cursor:pointer;
+  background:linear-gradient(135deg, var(--neon), var(--neon2)); color:#000; font-weight:900;
+}
+.btn.alt{background:#1f1028; color:#fff}
+.status{min-height:18px; text-align:center; font-size:13px; color:var(--muted); margin-top:6px}
+.hide{display:none}
+/* Painel */
+.tabs{display:flex; gap:6px; padding:8px}
+.tab{flex:1; text-align:center; padding:8px; border-radius:10px; font-size:13px; color:var(--muted); cursor:pointer}
+.tab.active{background:#1a0f22; color:#fff}
+.toggle{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:6px 0}
+.switch{width:46px; height:26px; background:#2a1636; border-radius:999px; position:relative; cursor:pointer}
+.switch::after{content:""; width:20px; height:20px; background:#bbb; border-radius:50%; position:absolute; top:3px; left:3px; transition:.2s}
+.switch.on{background:linear-gradient(135deg, var(--neon), var(--neon2))}
+.switch.on::after{left:23px; background:#000}
+.progress{height:6px; background:#1a0f22; border-radius:999px; overflow:hidden}
+.bar{height:100%; width:0%; background:linear-gradient(90deg, var(--neon), var(--neon2)); transition:width .2s}
+.footer{display:flex; gap:8px}
+.footer .btn{flex:1}
+</style>
+</head>
+<body><!-- LOGIN --><div class="card" id="login">
+  <div class="header"><div class="title">FFH4X PANZXITERS</div><div class="badge">KEY LOGIN</div></div>
+  <div class="content">
+    <div class="section">
+      <h3>Login</h3>
+      <input class="input" id="user" placeholder="Usuário" />
+      <input class="input" id="pass" type="password" placeholder="Senha" />
+      <button class="btn" onclick="doLogin()">Entrar</button>
+      <div class="status" id="lstatus"></div>
+    </div>
+  </div>
+</div><!-- PAINEL --><div class="card hide" id="panel">
+  <div class="header"><div class="title">FFH4X PANZXITERS</div><div class="badge">UI DEMO</div></div>
+  <div class="tabs">
+    <div class="tab active" onclick="openTab('aim')">Aim</div>
+    <div class="tab" onclick="openTab('visual')">Visual</div>
+    <div class="tab" onclick="openTab('misc')">Misc</div>
+  </div>
+  <div class="content">
+    <div id="aim" class="tabc">
+      <div class="section"><h3>Aim (visual)</h3>
+        <div class="toggle"><span>Head Trick</span><div class="switch" onclick="tog(this)"></div></div>
+        <div class="toggle"><span>Aimbot (Demo)</span><div class="switch" onclick="tog(this)"></div></div>
+        <div class="toggle"><span>Neck Lock</span><div class="switch" onclick="tog(this)"></div></div>
+        <div class="toggle"><span>Chest Focus</span><div class="switch" onclick="tog(this)"></div></div>
+      </div>
+    </div>
+    <div id="visual" class="tabc hide">
+      <div class="section"><h3>Visual</h3>
+        <div class="toggle"><span>ESP (Demo)</span><div class="switch" onclick="tog(this)"></div></div>
+        <div class="toggle"><span>Glow</span><div class="switch" onclick="tog(this)"></div></div>
+      </div>
+    </div>
+    <div id="misc" class="tabc hide">
+      <div class="section"><h3>Utilidades</h3>
+        <div class="toggle"><span>Hide Panel</span><div class="switch" onclick="document.getElementById('panel').classList.toggle('hide')"></div></div>
+        <div class="toggle"><span>Reset</span><div class="switch" onclick="resetAll()"></div></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="status" id="status"></div>
+    </div>
+    <div class="footer">
+      <button class="btn alt" onclick="resetInject()">Reset</button>
+      <button class="btn" onclick="inject()">Injetar</button>
+    </div>
+  </div>
+</div><audio id="click"><source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=" type="audio/wav"></audio>
+
+<script>
+// LOGIN FIXO (DEMO)
+const USER='panzy', PASS='joinsaluranpanzy#21k';
+function doLogin(){
+  const u=document.getElementById('user').value;
+  const p=document.getElementById('pass').value;
+  const s=document.getElementById('lstatus');
+  if(u===USER && p===PASS){ s.textContent='Acesso liberado'; document.getElementById('login').classList.add('hide'); document.getElementById('panel').classList.remove('hide'); }
+  else{ s.textContent='Login ou senha inválidos'; }
+}
+
+// PAINEL
+let injected=false, injecting=false, prog=0, timer;
+function openTab(id){ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); document.querySelectorAll('.tabc').forEach(c=>c.classList.add('hide')); event.target.classList.add('active'); document.getElementById(id).classList.remove('hide'); resetInject(); }
+function tog(el){ el.classList.toggle('on'); resetInject(); play(); }
+function inject(){ if(injecting) return; injecting=true; injected=false; prog=0; const st=document.getElementById('status'); const bar=document.getElementById('bar'); st.textContent='Injetando código...'; bar.style.width='0%'; timer=setInterval(()=>{ prog+=5; bar.style.width=prog+'%'; if(prog>=100){ clearInterval(timer); injecting=false; injected=true; st.textContent='Códigos injetados com sucesso'; } },250); play(); }
+function resetInject(){ if(injecting||injected){ clearInterval(timer); injecting=false; injected=false; document.getElementById('status').textContent=''; document.getElementById('bar').style.width='0%'; } }
+function resetAll(){ document.querySelectorAll('.switch').forEach(s=>s.classList.remove('on')); resetInject(); play(); }
+function play(){ document.getElementById('click').currentTime=0; document.getElementById('click').play(); }
+</script></body>
+        </html>
